@@ -1,0 +1,83 @@
+/* Лабораторна робота №5. Головна сторінка портфоліо (Figma «Portfolio UI - Web & Mobile», Home, десктоп)
+   Автор: Кучеренко М.Б., група КІД-42
+   Кольори взято піпеткою зі скріншотів макета. */
+:root {
+  --dark: #21243d;
+  --accent: #ff6464;
+  --light-bg: #edf7fa;
+  --link: #00a8cc;
+  --badge: #142850;
+  --gray: #8695a4;
+  --line: #e0e0e0;
+  --container: 860px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--dark); background: #fff; font-size: 16px; line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+.container { width: var(--container); margin: 0 auto; }
+
+/* Шапка */
+.header__inner { display: flex; align-items: center; justify-content: flex-end; gap: 32px; height: 84px; }
+.header__back { margin-right: auto; font-size: 14px; color: var(--gray); }
+.header__back:hover { color: var(--accent); }
+.header__toggle, .header__burger { display: none; }
+.nav { display: flex; gap: 34px; }
+.nav__link { font-size: 20px; font-weight: 500; transition: color 0.2s; }
+.nav__link:hover { color: var(--accent); }
+
+/* Перший екран */
+.hero { padding: 100px 0 70px; }
+.hero__inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.hero__text { max-width: 500px; }
+.hero__title { margin: 0 0 40px; font-size: 44px; line-height: 60px; font-weight: 700; }
+.hero__descr { margin: 0 0 38px; }
+.btn { display: inline-block; padding: 12px 20px; background: var(--accent); color: #fff; font-size: 20px; font-weight: 500; border-radius: 2px; transition: background 0.2s, transform 0.2s; }
+.btn:hover { background: #ff4545; transform: translateY(-2px); }
+.hero__photo {
+  flex-shrink: 0; width: 243px; height: 243px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(140deg, #8ec5fc 0%, #5b6ee1 55%, #21243d 100%);
+  color: #fff; font-size: 64px; font-weight: 700;
+  box-shadow: -7px 9px 0 var(--light-bg);
+}
+
+/* Recent posts */
+.posts { background: var(--light-bg); padding: 22px 0 32px; }
+.posts__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.posts__title { margin: 0; font-size: 22px; font-weight: 400; }
+.posts__all { color: var(--link); }
+.posts__all:hover { text-decoration: underline; }
+.posts__all--bottom { display: none; }
+.posts__list { display: flex; gap: 20px; }
+.post { flex: 1; background: #fff; border-radius: 4px; padding: 16px 22px 28px; box-shadow: 0 4px 10px rgba(187, 225, 250, 0.25); }
+.post__title { margin: 0 0 20px; font-size: 26px; line-height: 38px; font-weight: 700; }
+.post__meta { display: flex; align-items: center; gap: 24px; margin: 0 0 16px; font-size: 18px; }
+.post__sep { width: 1px; height: 20px; background: var(--dark); }
+.post__text { margin: 0; }
+
+/* Featured works */
+.works { padding: 30px 0 60px; }
+.works__title { margin: 0 0 16px; font-size: 22px; font-weight: 400; }
+.work { display: flex; gap: 18px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+.work__img { flex: 0 0 246px; height: 180px; border-radius: 6px; overflow: hidden; }
+.work__img--dashboard { background: #1a1239; display: flex; gap: 8px; padding: 20px 14px; }
+.work__img--dashboard span { flex: 1; border-radius: 4px; background: linear-gradient(180deg, #3a2a7a, #6c3dd1 60%, #22c1c3); opacity: 0.85; }
+.work__img--dashboard span:first-child { flex: 0 0 60px; background: #251a52; }
+.work__img--portrait { background: radial-gradient(circle at 45% 35%, #ff2e93 0 22%, transparent 23%), radial-gradient(circle at 35% 25%, #ffb627 0 9%, transparent 10%), radial-gradient(ellipse at 45% 110%, #00f5b4 0 30%, transparent 31%), linear-gradient(160deg, #6a1fd1 0 40%, #ffc49b 40%); }
+.work__img--type { background: #2b2420; color: #f3e9d2; font-size: 120px; display: flex; align-items: center; justify-content: center; font-family: serif; }
+.work__name { margin: 0 0 16px; font-size: 30px; line-height: 44px; font-weight: 700; }
+.work__meta { display: flex; align-items: center; gap: 26px; margin: 0 0 18px; }
+.work__year { background: var(--badge); color: #fff; font-weight: 900; font-size: 18px; padding: 0 10px; border-radius: 16px; }
+.work__cat { color: var(--gray); font-size: 20px; }
+.work__text { margin: 0; }
+
+/* Футер */
+.footer { padding: 60px 0 40px; text-align: center; }
+.footer__social { display: flex; justify-content: center; gap: 32px; margin-bottom: 24px; }
+.footer__icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: var(--dark); color: #fff; border-radius: 6px; font-weight: 700; transition: background 0.2s; }
+.footer__icon:hover { background: var(--accent); }
+.footer__copy { margin: 0; font-size: 14px; }
+
+/* Зафіксоване посилання на макет (position: fixed) */
+.template-link { position: fixed; right: 16px; bottom: 16px; z-index: 50; padding: 8px 14px; border-radius: 20px; background: var(--dark); color: #fff; font-size: 14px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+.template-link:hover { background: var(--accent); }

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Лабораторна робота №8. Сторінка з ЛР5 + адаптивність під мобільні пристрої (lab8.css)
+     Автор: Кучеренко М.Б., група КІД-42
+     Макет: Figma Community «Portfolio UI - Web & Mobile», сторінка Home -->
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР8 — Portfolio (адаптивна версія)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lab5/lab5.css">
+  <link rel="stylesheet" href="lab8.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__back" href="../labs.html">← До лабораторних</a>
+      <input class="header__toggle" type="checkbox" id="menu-toggle" aria-label="Меню">
+      <label class="header__burger" for="menu-toggle"><span></span></label>
+      <nav class="nav">
+        <a class="nav__link" href="#works">Works</a>
+        <a class="nav__link" href="#posts">Blog</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title">Hi, I am Maksym,<br>Creative Technologist</h1>
+          <p class="hero__descr">Студент групи КІД-42 ДУІКТ. Вивчаю веброзробку, хмарні технології та штучний інтелект. На цьому сайті зібрані мої практичні й лабораторні роботи з HTML і CSS.</p>
+          <a class="btn" href="#">Download Resume</a>
+        </div>
+        <div class="hero__photo" role="img" aria-label="Фото: Максим Кучеренко"><span>МК</span></div>
+      </div>
+    </section>
+
+    <section class="posts" id="posts">
+      <div class="container">
+        <div class="posts__head">
+          <h2 class="posts__title">Recent posts</h2>
+          <a class="posts__all" href="#">View all</a>
+        </div>
+        <div class="posts__list">
+          <article class="post">
+            <h3 class="post__title">Making a design system from scratch</h3>
+            <p class="post__meta"><span>12 Feb 2020</span><span class="post__sep"></span><span>Design, Pattern</span></p>
+            <p class="post__text">Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</p>
+          </article>
+          <article class="post">
+            <h3 class="post__title">Creating pixel perfect icons in Figma</h3>
+            <p class="post__meta"><span>12 Feb 2020</span><span class="post__sep"></span><span>Figma, Icon Design</span></p>
+            <p class="post__text">Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</p>
+          </article>
+        </div>
+        <a class="posts__all posts__all--bottom" href="#">View all</a>
+      </div>
+    </section>
+
+    <section class="works" id="works">
+      <div class="container">
+        <h2 class="works__title">Featured works</h2>
+        <article class="work">
+          <div class="work__img work__img--dashboard" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="work__body">
+            <h3 class="work__name">Designing Dashboards</h3>
+            <p class="work__meta"><span class="work__year">2020</span><span class="work__cat">Dashboard</span></p>
+            <p class="work__text">Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</p>
+          </div>
+        </article>
+        <article class="work">
+          <div class="work__img work__img--portrait" aria-hidden="true"></div>
+          <div class="work__body">
+            <h3 class="work__name">Vibrant Portraits of 2020</h3>
+            <p class="work__meta"><span class="work__year">2018</span><span class="work__cat">Illustration</span></p>
+            <p class="work__text">Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</p>
+          </div>
+        </article>
+        <article class="work">
+          <div class="work__img work__img--type" aria-hidden="true">അ</div>
+          <div class="work__body">
+            <h3 class="work__name">36 Days of Malayalam type</h3>
+            <p class="work__meta"><span class="work__year">2018</span><span class="work__cat">Typography</span></p>
+            <p class="work__text">Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer__social">
+      <a class="footer__icon" href="#" aria-label="Facebook">f</a>
+      <a class="footer__icon" href="#" aria-label="Instagram">◎</a>
+      <a class="footer__icon" href="#" aria-label="Twitter">t</a>
+      <a class="footer__icon" href="#" aria-label="LinkedIn">in</a>
+    </div>
+    <p class="footer__copy">Copyright ©2026 Максим Кучеренко. All rights reserved</p>
+  </footer>
+
+  <a class="template-link" href="https://www.figma.com/community/file/882879599442878081/portfolio-ui-web-mobile" target="_blank" rel="noopener">Макет у Figma ↗</a>
+</body>
+</html>

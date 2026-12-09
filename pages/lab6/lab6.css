@@ -1,0 +1,174 @@
+/* Лабораторна робота №6. Анімація спрайта покемона + анімований фон. Уся анімація — чистий CSS.
+   Автор: Кучеренко М.Б., група КІД-42
+   Цикл сцени: 24 с (світанок → день → захід → ніч). */
+:root {
+  --frame: 42px;          /* розмір одного кадру спрайта */
+  --frames: 54;           /* кількість кадрів у sprite sheet */
+  --scale: 4;             /* збільшення піксельного спрайта */
+  --day: 24s;             /* тривалість доби на сцені */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: "Press Start 2P", monospace; overflow: hidden; }
+
+.scene { position: relative; height: 100vh; min-height: 420px; overflow: hidden; }
+.scene.is-paused *, .scene.is-paused *::before, .scene.is-paused *::after { animation-play-state: paused !important; }
+.scene > div { position: absolute; left: 0; right: 0; }
+
+/* 1. Небо: циклічна зміна кольору (background-position великого градієнта) */
+.sky {
+  inset: 0;
+  background: linear-gradient(180deg,
+    #ffb88c 0%, #ffd6a5 8%,      /* світанок */
+    #6ec6ff 20%, #bde8ff 30%,    /* день */
+    #ff7e5f 45%, #feb47b 55%,    /* захід */
+    #0b1d3a 70%, #1b2b55 85%,    /* ніч */
+    #ffb88c 100%);
+  background-size: 100% 1000%;
+  animation: sky-cycle var(--day) linear infinite;
+}
+@keyframes sky-cycle {
+  0%   { background-position: 0 0%; }
+  100% { background-position: 0 100%; }
+}
+
+/* Зірки проявляються лише вночі */
+.stars {
+  inset: 0 0 40% 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 30% 10%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 45% 35%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 60% 15%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 75% 30%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 88% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 20% 40%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 95% 38%, #fff 50%, transparent 51%);
+  opacity: 0;
+  animation: stars var(--day) linear infinite;
+}
+@keyframes stars {
+  0%, 55% { opacity: 0; }
+  68%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Сонце і місяць на одній орбіті (обертання transform) */
+.orbit {
+  left: 50% !important; right: auto !important; top: 75%;
+  width: 0; height: 0;
+  animation: orbit var(--day) linear infinite;
+}
+.sun, .moon { position: absolute; border-radius: 50%; }
+.sun  { width: 90px; height: 90px; left: -45px; top: calc(-45px - 55vh); background: radial-gradient(circle, #fff6b0, #ffd23f 60%, #ff9f1c); box-shadow: 0 0 60px 20px rgba(255, 210, 63, 0.6); }
+.moon { width: 64px; height: 64px; left: -32px; top: calc(-32px + 55vh); background: radial-gradient(circle at 35% 35%, #ffffff, #d9e2ef 60%, #aab6c8); box-shadow: 0 0 30px 6px rgba(220, 230, 255, 0.5); }
+@keyframes orbit {
+  from { transform: rotate(-70deg); }
+  to   { transform: rotate(290deg); }
+}
+
+/* 2. Хмари: два шари з різною швидкістю (паралакс через background-position) */
+.clouds { height: 160px; background-repeat: repeat-x; }
+.clouds--far {
+  top: 12%;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(ellipse 60px 22px at 80px 60px, #fff 98%, transparent),
+    radial-gradient(ellipse 40px 18px at 120px 48px, #fff 98%, transparent),
+    radial-gradient(ellipse 70px 20px at 420px 90px, #fff 98%, transparent),
+    radial-gradient(ellipse 45px 18px at 455px 76px, #fff 98%, transparent);
+  background-size: 600px 160px;
+  animation: drift 60s linear infinite, dusk var(--day) linear infinite;
+}
+.clouds--near {
+  top: 22%;
+  background-image:
+    radial-gradient(ellipse 90px 30px at 150px 70px, #fff 98%, transparent),
+    radial-gradient(ellipse 55px 28px at 200px 52px, #fff 98%, transparent),
+    radial-gradient(ellipse 50px 22px at 105px 62px, #fff 98%, transparent),
+    radial-gradient(ellipse 80px 26px at 620px 110px, #fff 98%, transparent),
+    radial-gradient(ellipse 50px 24px at 660px 92px, #fff 98%, transparent);
+  background-size: 900px 160px;
+  animation: drift 28s linear infinite, dusk var(--day) linear infinite;
+}
+@keyframes drift {
+  from { background-position: 0 0; }
+  to   { background-position: -900px 0; }
+}
+
+/* Гори й пагорби теж рухаються (паралакс), колір темніє разом із добою через filter */
+.mountains {
+  bottom: 22%; height: 260px;
+  background:
+    linear-gradient(135deg, transparent 50%, #6b7fa3 50%) 0 100% / 200px 200px repeat-x,
+    linear-gradient(225deg, transparent 50%, #6b7fa3 50%) 0 100% / 200px 200px repeat-x;
+  animation: drift-mountains 90s linear infinite, dusk var(--day) linear infinite;
+}
+@keyframes drift-mountains { to { background-position: -400px 100%, -400px 100%; } }
+.hills {
+  bottom: 18%; height: 140px;
+  background: radial-gradient(ellipse 160px 90px at 50% 100%, #4caf50 98%, transparent) 0 100% / 320px 140px repeat-x;
+  animation: drift-hills 40s linear infinite, dusk var(--day) linear infinite;
+}
+@keyframes drift-hills { to { background-position: -640px 100%; } }
+.ground {
+  bottom: 0; height: 19%;
+  background: repeating-linear-gradient(90deg, #3e8e41 0 40px, #45a049 40px 80px);
+  animation: drift-ground 6s linear infinite, dusk var(--day) linear infinite;
+}
+@keyframes drift-ground { to { background-position: -160px 0; } }
+@keyframes dusk {
+  0%, 40% { filter: brightness(1); }
+  70%, 88% { filter: brightness(0.45) saturate(0.7); }
+  100% { filter: brightness(1); }
+}
+
+/* 3. Покемон: покадрова анімація спрайта через background-position + steps() */
+.scene > .hero { position: absolute; left: 50%; right: auto; bottom: 17%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.hero__jump { position: relative; animation: hop 3s ease-in-out infinite; }
+.hero__sprite {
+  width: calc(var(--frame) * var(--scale));
+  height: calc(var(--frame) * var(--scale));
+  background: url("img/charmander-sprite.png") 0 0 no-repeat;
+  background-size: calc(var(--frame) * var(--frames) * var(--scale)) calc(var(--frame) * var(--scale));
+  image-rendering: pixelated;
+  animation: sprite 5.4s steps(54) infinite;   /* 54 кадри по 100 мс, як в оригінальному GIF */
+}
+@keyframes sprite {
+  from { background-position: 0 0; }
+  to   { background-position: calc(var(--frame) * var(--frames) * var(--scale) * -1) 0; }
+}
+/* стрибок з поворотом раз на цикл */
+@keyframes hop {
+  0%, 55%, 100% { transform: translateY(0) rotate(0); }
+  65% { transform: translateY(-70px) rotate(-8deg); }
+  75% { transform: translateY(-90px) rotate(8deg); }
+  85% { transform: translateY(0) rotate(0); }
+  90% { transform: scale(1.08, 0.92); }
+}
+.hero__shadow { width: 110px; height: 18px; margin-top: -42px; border-radius: 50%; background: rgba(0, 0, 0, 0.3); animation: shadow 3s ease-in-out infinite; }
+@keyframes shadow {
+  0%, 55%, 85%, 100% { transform: scale(1); opacity: 1; }
+  75% { transform: scale(0.5); opacity: 0.4; }
+}
+
+/* Іскри, що летять від хвоста */
+.ember { position: absolute; right: 18px; bottom: 60px; width: 8px; height: 8px; border-radius: 50%; background: #ffcf40; box-shadow: 0 0 8px 2px #ff7b00; opacity: 0; animation: ember 1.6s ease-out infinite; }
+.ember--2 { animation-delay: 0.4s; right: 26px; }
+.ember--3 { animation-delay: 0.8s; right: 12px; }
+.ember--4 { animation-delay: 1.2s; right: 22px; }
+@keyframes ember {
+  0%   { opacity: 0; transform: translate(0, 0) scale(1); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(30px, -90px) scale(0.2); }
+}
+
+/* Інтерфейс */
+.hud { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; z-index: 5; }
+.hud__title { margin: 0; font-size: clamp(12px, 2.2vw, 22px); color: #fff; text-shadow: 3px 3px 0 #b33a00, -1px -1px 0 #b33a00; }
+.hud__buttons { display: flex; gap: 10px; }
+.hud__btn { font: inherit; font-size: 11px; padding: 10px 12px; border: 3px solid #222; background: #ffcb05; color: #222; cursor: pointer; text-decoration: none; box-shadow: 4px 4px 0 #222; transition: transform 0.1s, box-shadow 0.1s; }
+.hud__btn:hover { background: #fff07a; }
+.hud__btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #222; }
+.credit { position: absolute; bottom: 8px; left: 0; right: 0; margin: 0; text-align: center; font-size: 9px; color: #fff; text-shadow: 1px 1px 0 #000; z-index: 5; }
+.credit a { color: #ffcb05; }

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- Лабораторна робота №6. Анімація з використанням CSS та спрайтів покемонів
+     Автор: Кучеренко М.Б., група КІД-42
+     Спрайт: Charmander (Pokémon Black/White, анімований) з https://pokemondb.net/sprites/charmander,
+     кадри GIF зібрані в один sprite sheet img/charmander-sprite.png (54 кадри по 42×42 px). -->
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР6 — Charmander: від світанку до ночі</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lab6.css">
+</head>
+<body>
+  <main class="scene" id="scene">
+    <div class="sky"></div>
+    <div class="stars"></div>
+    <div class="orbit"><span class="sun"></span><span class="moon"></span></div>
+    <div class="clouds clouds--far"></div>
+    <div class="clouds clouds--near"></div>
+    <div class="mountains"></div>
+    <div class="hills"></div>
+    <div class="ground"></div>
+
+    <div class="hero">
+      <div class="hero__jump">
+        <div class="hero__sprite" role="img" aria-label="Charmander"></div>
+        <span class="ember ember--1"></span>
+        <span class="ember ember--2"></span>
+        <span class="ember ember--3"></span>
+        <span class="ember ember--4"></span>
+      </div>
+      <div class="hero__shadow"></div>
+    </div>
+
+    <header class="hud">
+      <h1 class="hud__title">Charmander, I choose you!</h1>
+      <div class="hud__buttons">
+        <button class="hud__btn" id="toggle" type="button">⏸ Пауза</button>
+        <a class="hud__btn" href="../labs.html">← Лаби</a>
+      </div>
+    </header>
+    <p class="credit">Спрайт: <a href="https://pokemondb.net/sprites/charmander" target="_blank" rel="noopener">pokemondb.net</a> · ЛР6 · Кучеренко М.Б., КІД-42</p>
+  </main>
+  <script>
+    // JS лише для UX: кнопка зупиняє/запускає всі CSS-анімації сцени
+    const scene = document.getElementById('scene');
+    const btn = document.getElementById('toggle');
+    btn.addEventListener('click', () => {
+      const paused = scene.classList.toggle('is-paused');
+      btn.textContent = paused ? '▶ Старт' : '⏸ Пауза';
+    });
+  </script>
+</body>
+</html>

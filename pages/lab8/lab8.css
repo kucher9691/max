@@ -1,0 +1,62 @@
+/* Лабораторна робота №8. Адаптивність сторінки з ЛР5 під планшети й мобільні.
+   Базові стилі — ../lab5/lab5.css, тут лише медіа-запити (за мобільною версією макета Home у Figma).
+   Автор: Кучеренко М.Б., група КІД-42 */
+
+/* Контейнер стає гумовим замість фіксованих 860px */
+.container { width: auto; max-width: var(--container); padding: 0 20px; }
+
+@media (max-width: 900px) {
+  .hero { padding: 60px 0 50px; }
+  .hero__title { font-size: 36px; line-height: 50px; }
+  .post__title { font-size: 22px; line-height: 32px; }
+}
+
+/* Мобільна версія */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+
+  /* Шапка: меню ховається під бургер (CSS-only, через чекбокс) */
+  .header__inner { height: 64px; position: relative; }
+  .header__burger { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; cursor: pointer; }
+  .header__burger span, .header__burger span::before, .header__burger span::after { display: block; width: 26px; height: 3px; background: var(--dark); border-radius: 2px; position: relative; transition: transform 0.25s, background 0.25s; }
+  .header__burger span::before, .header__burger span::after { content: ""; position: absolute; left: 0; }
+  .header__burger span::before { top: -8px; }
+  .header__burger span::after { top: 8px; }
+  .header__toggle:checked + .header__burger span { background: transparent; }
+  .header__toggle:checked + .header__burger span::before { transform: translateY(8px) rotate(45deg); }
+  .header__toggle:checked + .header__burger span::after { transform: translateY(-8px) rotate(-45deg); }
+  .nav { display: none; position: absolute; top: 64px; right: 20px; z-index: 10; flex-direction: column; gap: 4px; padding: 12px 20px; background: #fff; border-radius: 6px; box-shadow: 0 10px 25px rgba(33, 36, 61, 0.15); }
+  .header__toggle:checked ~ .nav { display: flex; }
+  .nav__link { font-size: 18px; padding: 6px 0; }
+
+  /* Hero: фото зверху, все по центру */
+  .hero { padding: 30px 0 50px; }
+  .hero__inner { flex-direction: column-reverse; text-align: center; gap: 36px; }
+  .hero__photo { width: 174px; height: 174px; font-size: 48px; box-shadow: -5px 7px 0 var(--light-bg); }
+  .hero__title { font-size: 32px; line-height: 44px; margin-bottom: 24px; }
+  .hero__descr { margin-bottom: 30px; }
+  .btn { font-size: 16px; padding: 12px 18px; }
+
+  /* Recent posts: картки одна під одною, «View all» по центру знизу */
+  .posts__head { justify-content: center; margin-bottom: 18px; }
+  .posts__title { font-size: 18px; }
+  .posts .container { display: flex; flex-direction: column; }
+  .posts__all--bottom { display: block; align-self: center; margin-top: 18px; }
+  .posts__head .posts__all { display: none; }
+  .posts__list { flex-direction: column; }
+  .post__title { font-size: 22px; line-height: 30px; margin-bottom: 14px; }
+  .post__meta { font-size: 16px; gap: 16px; }
+
+  /* Works: зображення над текстом */
+  .works__title { font-size: 18px; text-align: center; }
+  .work { flex-direction: column; gap: 18px; padding: 24px 0; }
+  .work__img { flex: none; width: 100%; height: 230px; }
+  .work__name { font-size: 24px; line-height: 32px; margin-bottom: 10px; }
+  .work__year { font-size: 16px; }
+  .work__cat { font-size: 18px; }
+
+  .footer { padding: 40px 0 70px; }
+  .footer__social { gap: 26px; }
+  .footer__copy { font-size: 13px; }
+  .template-link { font-size: 12px; padding: 6px 12px; }
+}
