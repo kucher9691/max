@@ -1,0 +1,17 @@
+/* ПР3: та сама FlexBox-структура, що й у ЛР3 (../lab3/lab3.css), плюс темна тема.
+   Автор: Кучеренко М.Б., група КІД-42 */
+body { background: #0f0f0f; color: #f1f1f1; }
+.top, .chips { background: #0f0f0f; }
+.icon-btn { color: #f1f1f1; }
+.icon-btn:hover, .side__item:hover, .side__item--active, .icon-btn--mic { background: #272727; }
+.search__input { background: #121212; color: #f1f1f1; border-color: #303030; }
+.search__btn { background: #222; border-color: #303030; color: #f1f1f1; }
+.side__group { border-color: #3f3f3f; }
+.chip { background: #272727; color: #f1f1f1; }
+.chip:hover { background: #3f3f3f; }
+.chip--active, .chip--active:hover { background: #f1f1f1; color: #0f0f0f; }
+.video__channel, .video__meta, .logo__country { color: #aaa; }
+.video__avatar { background: #3f3f3f; color: #ddd; }
+.shorts { border-color: #272727; }
+.more { background: transparent; color: #f1f1f1; border-color: #3f3f3f; }
+.more:hover { background: #272727; }

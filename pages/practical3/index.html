@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!-- Практична робота №3. Копія структури головної сторінки YouTube на FlexBox
+     Автор: Кучеренко М.Б., група КІД-42 -->
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПР3 — YouTube на FlexBox (темна тема)</title>
+  <link rel="stylesheet" href="../lab3/lab3.css">
+  <link rel="stylesheet" href="practical3.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top__left">
+      <button class="icon-btn" type="button" aria-label="Меню">☰</button>
+      <a class="logo" href="#"><span class="logo__icon">▶</span>YouTube<sup class="logo__country">UA</sup></a>
+    </div>
+    <form class="search" action="#" onsubmit="return false">
+      <input class="search__input" type="search" name="q" placeholder="Пошук">
+      <button class="search__btn" type="submit" aria-label="Пошук">🔍</button>
+      <button class="icon-btn icon-btn--mic" type="button" aria-label="Голосовий пошук">🎤</button>
+    </form>
+    <div class="top__right">
+      <button class="icon-btn" type="button" aria-label="Створити">＋</button>
+      <button class="icon-btn" type="button" aria-label="Сповіщення">🔔</button>
+      <div class="top__avatar">М</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <nav class="side__group">
+        <a class="side__item side__item--active" href="#"><span class="side__icon">⌂</span>Головна</a>
+        <a class="side__item" href="#"><span class="side__icon">⚡</span>YouTube Shorts</a>
+        <a class="side__item" href="#"><span class="side__icon">▤</span>Підписки</a>
+        <a class="side__item" href="#"><span class="side__icon">♫</span>YouTube Music</a>
+      </nav>
+      <nav class="side__group">
+        <a class="side__title" href="#">Ви ›</a>
+        <a class="side__item" href="#"><span class="side__icon">◉</span>Ваш канал</a>
+        <a class="side__item" href="#"><span class="side__icon">↺</span>Історія</a>
+        <a class="side__item" href="#"><span class="side__icon">▶</span>Ваші відео</a>
+        <a class="side__item" href="#"><span class="side__icon">◷</span>Переглянути пізніше</a>
+        <a class="side__item" href="#"><span class="side__icon">↓</span>Завантаження</a>
+        <a class="side__item" href="#"><span class="side__icon">⌄</span>Показати більше</a>
+      </nav>
+      <nav class="side__group">
+        <p class="side__title">Підписки</p>
+        <a class="side__item" href="#"><span class="side__sub" style="background:#e63946">W</span>WAS: Популярн...</a>
+        <a class="side__item" href="#"><span class="side__sub" style="background:#2a9d8f">D</span>TheDRZJ</a>
+      </nav>
+      <nav class="side__group">
+        <a class="side__item" href="../practicals.html"><span class="side__icon">←</span>До практичних</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="chips">
+        <button class="chip chip--active" type="button">Усі</button>
+        <button class="chip" type="button">Ігри</button>
+        <button class="chip" type="button">Музика</button>
+        <button class="chip" type="button">Пряма трансляція</button>
+        <button class="chip" type="button">Новини</button>
+        <button class="chip" type="button">Пригодницький бойовик</button>
+        <button class="chip" type="button">Образотворчі мистецтва</button>
+        <button class="chip" type="button">Мультфільми</button>
+        <button class="chip" type="button">Нещодавні завантаження</button>
+        <button class="chip" type="button">Ви дивилися</button>
+      </div>
+
+      <section class="videos">
+        <article class="video">
+          <div class="video__thumb" style="background: linear-gradient(135deg, #6b4f2a,#c9a66b);"><span class="video__time">26:47</span></div>
+          <div class="video__info">
+            <div class="video__avatar">R</div>
+            <div class="video__text">
+              <h3 class="video__title">Какие овощи выращивали предки? // Дробышевский</h3>
+              <p class="video__channel">RTVI Развлечения</p>
+              <p class="video__meta">276 тис. переглядів · 11 місяців тому</p>
+            </div>
+          </div>
+        </article>
+        <article class="video">
+          <div class="video__thumb" style="background: linear-gradient(135deg, #1d3557,#457b9d);"><span class="video__time">4:46</span></div>
+          <div class="video__info">
+            <div class="video__avatar">H</div>
+            <div class="video__text">
+              <h3 class="video__title">How to Get Stuff Done When You Have ADHD</h3>
+              <p class="video__channel">How to ADHD</p>
+              <p class="video__meta">1,2 млн переглядів · 7 років тому</p>
+            </div>
+          </div>
+        </article>
+        <article class="video">
+          <div class="video__thumb" style="background: linear-gradient(135deg, #264653,#2a9d8f);"><span class="video__time">32:08</span></div>
+          <div class="video__info">
+            <div class="video__avatar">Е</div>
+            <div class="video__text">
+              <h3 class="video__title">Як збільшився борг України за час великої війни? | Економічна правда</h3>
+              <p class="video__channel">Економічна правда</p>
+              <p class="video__meta">78 тис. переглядів · 1 місяць тому</p>
+            </div>
+          </div>
+        </article>
+        <article class="video">
+          <div class="video__thumb" style="background: linear-gradient(135deg, #9d0208,#f48c06);"><span class="video__time">40:12</span></div>
+          <div class="video__info">
+            <div class="video__avatar">L</div>
+            <div class="video__text">
+              <h3 class="video__title">Що Бісить Журналістку | Марія Малевська</h3>
+              <p class="video__channel">LUKI</p>
+              <p class="video__meta">70 тис. переглядів · 4 місяці тому</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="shorts">
+        <h2 class="shorts__head"><span class="shorts__icon">⚡</span>YouTube Shorts</h2>
+        <div class="shorts__row">
+        <article class="short">
+          <div class="short__thumb" style="background: linear-gradient(180deg, hsl(0,55%,45%), hsl(40,60%,25%));"></div>
+          <h3 class="short__title">Алексей Макар...</h3>
+          <p class="video__meta">12 тис. переглядів</p>
+        </article>
+        <article class="short">
+          <div class="short__thumb" style="background: linear-gradient(180deg, hsl(60,55%,45%), hsl(100,60%,25%));"></div>
+          <h3 class="short__title">ROZETKA GAME...</h3>
+          <p class="video__meta">48 тис. переглядів</p>
+        </article>
+        <article class="short">
+          <div class="short__thumb" style="background: linear-gradient(180deg, hsl(120,55%,45%), hsl(160,60%,25%));"></div>
+          <h3 class="short__title">Хащі</h3>
+          <p class="video__meta">5,1 тис. переглядів</p>
+        </article>
+        <article class="short">
+          <div class="short__thumb" style="background: linear-gradient(180deg, hsl(180,55%,45%), hsl(220,60%,25%));"></div>
+          <h3 class="short__title">Клятий раціона...</h3>
+          <p class="video__meta">230 тис. переглядів</p>
+        </article>
+        <article class="short">
+          <div class="short__thumb" style="background: linear-gradient(180deg, hsl(240,55%,45%), hsl(280,60%,25%));"></div>
+          <h3 class="short__title">Як там на інших</h3>
+          <p class="video__meta">19 тис. переглядів</p>
+        </article>
+        </div>
+        <button class="more" type="button">Показати ще ⌄</button>
+      </section>
+
+      <section class="videos">
+        <article class="video">
+          <div class="video__thumb" style="background: linear-gradient(135deg, #212529,#6c757d);"><span class="video__time">23:59</span></div>
+          <div class="video__info">
+            <div class="video__avatar">B</div>
+            <div class="video__text">
+              <h3 class="video__title">«Це твоя лопата, копатимеш собі яму»: знайдено росіян, які...</h3>
+              <p class="video__channel">BIHUS Info</p>
+              <p class="video__meta">90 тис. переглядів · 1 день тому</p>
+            </div>
+          </div>
+        </article>
+        <article class="video">
+          <div class="video__thumb" style="background: linear-gradient(135deg, #ffbe0b,#fb5607);"><span class="video__time">8:15</span></div>
+          <div class="video__info">
+            <div class="video__avatar">H</div>
+            <div class="video__text">
+              <h3 class="video__title">Neo-Brutalism: The Rising Design Trend</h3>
+              <p class="video__channel">Halo Lab</p>
+              <p class="video__meta">242 перегляди · 1 день тому</p>
+            </div>
+          </div>
+        </article>
+        <article class="video">
+          <div class="video__thumb" style="background: linear-gradient(135deg, #3a5a40,#a3b18a);"><span class="video__time">2:03</span></div>
+          <div class="video__info">
+            <div class="video__avatar">Л</div>
+            <div class="video__text">
+              <h3 class="video__title">Лесь Подерв'янський Про бобра</h3>
+              <p class="video__channel">Лесь Подерв'янський</p>
+              <p class="video__meta">434 тис. переглядів · 5 років тому</p>
+            </div>
+          </div>
+        </article>
+        <article class="video">
+          <div class="video__thumb" style="background: linear-gradient(135deg, #5e548e,#be95c4);"><span class="video__time">20:19</span></div>
+          <div class="video__info">
+            <div class="video__avatar">O</div>
+            <div class="video__text">
+              <h3 class="video__title">Unveiling the Amazing Secret for Drawing the Perfect Portrait...</h3>
+              <p class="video__channel">One pencil tutorial</p>
+              <p class="video__meta">1,3 млн переглядів · 3 місяці тому</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

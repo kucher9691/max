@@ -1,0 +1,78 @@
+/* ЛР3 / ПР3: структура головної сторінки YouTube. Уся розкладка — тільки FlexBox.
+   Автор: Кучеренко М.Б., група КІД-42 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Roboto, Arial, sans-serif; background: #fff; color: #0f0f0f; font-size: 14px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+/* Шапка: 3 блоки в рядок */
+.top { position: sticky; top: 0; z-index: 10; height: 56px; padding: 0 16px; background: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top__left, .top__right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.logo { display: flex; align-items: center; gap: 4px; font-weight: 700; font-size: 20px; letter-spacing: -1px; }
+.logo__icon { display: flex; align-items: center; justify-content: center; width: 30px; height: 21px;
+  background: #f00; color: #fff; border-radius: 6px; font-size: 11px; }
+.logo__country { font-size: 10px; color: #606060; font-weight: 400; align-self: flex-start; margin-top: 10px; }
+.icon-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  border: none; border-radius: 50%; background: transparent; font-size: 18px; }
+.icon-btn:hover { background: #f2f2f2; }
+.icon-btn--mic { background: #f2f2f2; margin-left: 12px; }
+.top__avatar { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+  border-radius: 50%; background: #7b1fa2; color: #fff; font-weight: 700; }
+
+/* Пошук розтягується flex-grow */
+.search { display: flex; align-items: center; flex: 0 1 640px; }
+.search__input { flex: 1; min-width: 0; height: 40px; padding: 0 16px; border: 1px solid #ccc;
+  border-right: none; border-radius: 40px 0 0 40px; font-size: 16px; }
+.search__btn { width: 64px; height: 40px; border: 1px solid #ccc; border-radius: 0 40px 40px 0; background: #f8f8f8; }
+
+/* Основна розкладка: бокове меню + контент */
+.layout { display: flex; align-items: flex-start; }
+.side { position: sticky; top: 56px; flex: 0 0 240px; height: calc(100vh - 56px); overflow-y: auto;
+  padding: 12px; display: flex; flex-direction: column; }
+.side__group { display: flex; flex-direction: column; padding: 12px 0; border-bottom: 1px solid #e5e5e5; }
+.side__group:last-child { border-bottom: none; }
+.side__item, .side__title { display: flex; align-items: center; gap: 24px; height: 40px; padding: 0 12px; border-radius: 10px; }
+.side__title { font-size: 16px; font-weight: 600; }
+.side__item:hover { background: #f2f2f2; }
+.side__item--active { background: #f2f2f2; font-weight: 600; }
+.side__icon { width: 24px; display: flex; justify-content: center; font-size: 18px; }
+.side__sub { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+  border-radius: 50%; color: #fff; font-size: 11px; font-weight: 700; }
+
+.content { flex: 1; min-width: 0; padding: 0 24px 40px; display: flex; flex-direction: column; gap: 24px; }
+
+/* Чіпи-фільтри: рядок із горизонтальною прокруткою */
+.chips { position: sticky; top: 56px; z-index: 5; background: #fff; padding: 12px 0;
+  display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; }
+.chip { flex-shrink: 0; height: 32px; padding: 0 12px; border: none; border-radius: 8px; background: #f2f2f2; font-weight: 500; }
+.chip:hover { background: #e5e5e5; }
+.chip--active { background: #0f0f0f; color: #fff; }
+.chip--active:hover { background: #0f0f0f; }
+
+/* Сітка відео на flex-wrap */
+.videos { display: flex; flex-wrap: wrap; gap: 40px 16px; }
+.video { flex: 1 1 260px; max-width: calc((100% - 48px) / 4); display: flex; flex-direction: column; gap: 12px; }
+.video__thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 6px; }
+.video__time { background: rgba(0,0,0,.8); color: #fff; font-size: 12px; font-weight: 500; padding: 1px 4px; border-radius: 4px; }
+.video__info { display: flex; gap: 12px; }
+.video__avatar { flex: 0 0 36px; height: 36px; border-radius: 50%; background: #ddd; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #555; }
+.video__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.video__title { font-size: 16px; font-weight: 500; line-height: 22px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.video__channel, .video__meta { color: #606060; }
+
+/* Shorts: рядок вертикальних карток */
+.shorts { display: flex; flex-direction: column; gap: 16px; padding: 24px 0; border-top: 4px solid #f2f2f2; border-bottom: 4px solid #f2f2f2; }
+.shorts__head { display: flex; align-items: center; gap: 8px; font-size: 20px; }
+.shorts__icon { color: #f00; }
+.shorts__row { display: flex; gap: 16px; }
+.short { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.short__thumb { aspect-ratio: 9 / 16; border-radius: 12px; }
+.short__title { font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.more { align-self: center; width: 360px; max-width: 100%; height: 36px; border: 1px solid #ccc; border-radius: 18px; background: #fff; font-weight: 500; }
+.more:hover { background: #f2f2f2; }
+
+/* Звуження екрана: менше колонок, бокове меню ховається */
+@media (max-width: 1300px) { .video { max-width: calc((100% - 32px) / 3); } }
+@media (max-width: 1000px) { .video { max-width: calc((100% - 16px) / 2); } .side { display: none; } .short:nth-child(n+4) { display: none; } }
+@media (max-width: 600px) { .video { max-width: 100%; } .top__right .icon-btn { display: none; } }

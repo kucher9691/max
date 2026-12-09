@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!-- Практична робота №4. Повнорозмірна (full-size, 104 клавіші) клавіатура на CSS Grid
+     Автор: Кучеренко М.Б., група КІД-42 -->
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПР4 — Повнорозмірна клавіатура на Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="practical4.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page__head">
+      <h1>Практична робота №4 — повнорозмірна клавіатура</h1>
+      <p>Розмітка — CSS Grid. Натискай клавіші на своїй клавіатурі або клікай мишкою: клавіша підсвічується. Caps Lock, Num Lock і Scroll Lock вмикають індикатори.</p>
+      <p><a href="../practicals.html">← До списку практичних робіт</a></p>
+    </header>
+
+    <div class="keyboard" aria-label="Повнорозмірна клавіатура">
+      <div class="kb-brand">КІД-42 · Кучеренко</div>
+      <div class="block block--main">
+        <button class="k k--accent" type="button" data-code="Escape" style="grid-column: span 4; grid-row: 1"><span class="k__main">Esc</span></button>
+        <span class="spacer" style="grid-column: span 4; grid-row: 1"></span>
+        <button class="k k--fn" type="button" data-code="F1" style="grid-column: span 4; grid-row: 1"><span class="k__main">F1</span></button>
+        <button class="k k--fn" type="button" data-code="F2" style="grid-column: span 4; grid-row: 1"><span class="k__main">F2</span></button>
+        <button class="k k--fn" type="button" data-code="F3" style="grid-column: span 4; grid-row: 1"><span class="k__main">F3</span></button>
+        <button class="k k--fn" type="button" data-code="F4" style="grid-column: span 4; grid-row: 1"><span class="k__main">F4</span></button>
+        <span class="spacer" style="grid-column: span 2; grid-row: 1"></span>
+        <button class="k k--fn" type="button" data-code="F5" style="grid-column: span 4; grid-row: 1"><span class="k__main">F5</span></button>
+        <button class="k k--fn" type="button" data-code="F6" style="grid-column: span 4; grid-row: 1"><span class="k__main">F6</span></button>
+        <button class="k k--fn" type="button" data-code="F7" style="grid-column: span 4; grid-row: 1"><span class="k__main">F7</span></button>
+        <button class="k k--fn" type="button" data-code="F8" style="grid-column: span 4; grid-row: 1"><span class="k__main">F8</span></button>
+        <span class="spacer" style="grid-column: span 2; grid-row: 1"></span>
+        <button class="k k--fn" type="button" data-code="F9" style="grid-column: span 4; grid-row: 1"><span class="k__main">F9</span></button>
+        <button class="k k--fn" type="button" data-code="F10" style="grid-column: span 4; grid-row: 1"><span class="k__main">F10</span></button>
+        <button class="k k--fn" type="button" data-code="F11" style="grid-column: span 4; grid-row: 1"><span class="k__main">F11</span></button>
+        <button class="k k--fn" type="button" data-code="F12" style="grid-column: span 4; grid-row: 1"><span class="k__main">F12</span></button>
+        <button class="k " type="button" data-code="Backquote" style="grid-column: span 4; grid-row: 3"><span class="k__main">`</span><span class="k__alt">~</span></button>
+        <button class="k " type="button" data-code="Digit1" style="grid-column: span 4; grid-row: 3"><span class="k__main">1</span><span class="k__alt">!</span></button>
+        <button class="k " type="button" data-code="Digit2" style="grid-column: span 4; grid-row: 3"><span class="k__main">2</span><span class="k__alt">@</span></button>
+        <button class="k " type="button" data-code="Digit3" style="grid-column: span 4; grid-row: 3"><span class="k__main">3</span><span class="k__alt">#</span></button>
+        <button class="k " type="button" data-code="Digit4" style="grid-column: span 4; grid-row: 3"><span class="k__main">4</span><span class="k__alt">$</span></button>
+        <button class="k " type="button" data-code="Digit5" style="grid-column: span 4; grid-row: 3"><span class="k__main">5</span><span class="k__alt">%</span></button>
+        <button class="k " type="button" data-code="Digit6" style="grid-column: span 4; grid-row: 3"><span class="k__main">6</span><span class="k__alt">^</span></button>
+        <button class="k " type="button" data-code="Digit7" style="grid-column: span 4; grid-row: 3"><span class="k__main">7</span><span class="k__alt">&amp;</span></button>
+        <button class="k " type="button" data-code="Digit8" style="grid-column: span 4; grid-row: 3"><span class="k__main">8</span><span class="k__alt">*</span></button>
+        <button class="k " type="button" data-code="Digit9" style="grid-column: span 4; grid-row: 3"><span class="k__main">9</span><span class="k__alt">(</span></button>
+        <button class="k " type="button" data-code="Digit0" style="grid-column: span 4; grid-row: 3"><span class="k__main">0</span><span class="k__alt">)</span></button>
+        <button class="k " type="button" data-code="Minus" style="grid-column: span 4; grid-row: 3"><span class="k__main">-</span><span class="k__alt">_</span></button>
+        <button class="k " type="button" data-code="Equal" style="grid-column: span 4; grid-row: 3"><span class="k__main">=</span><span class="k__alt">+</span></button>
+        <button class="k k--mod" type="button" data-code="Backspace" style="grid-column: span 8; grid-row: 3"><span class="k__main">⟵ Backspace</span></button>
+        <button class="k k--mod" type="button" data-code="Tab" style="grid-column: span 6; grid-row: 4"><span class="k__main">Tab ⇥</span></button>
+        <button class="k " type="button" data-code="KeyQ" style="grid-column: span 4; grid-row: 4"><span class="k__main">Q</span><span class="k__alt">Й</span></button>
+        <button class="k " type="button" data-code="KeyW" style="grid-column: span 4; grid-row: 4"><span class="k__main">W</span><span class="k__alt">Ц</span></button>
+        <button class="k " type="button" data-code="KeyE" style="grid-column: span 4; grid-row: 4"><span class="k__main">E</span><span class="k__alt">У</span></button>
+        <button class="k " type="button" data-code="KeyR" style="grid-column: span 4; grid-row: 4"><span class="k__main">R</span><span class="k__alt">К</span></button>
+        <button class="k " type="button" data-code="KeyT" style="grid-column: span 4; grid-row: 4"><span class="k__main">T</span><span class="k__alt">Е</span></button>
+        <button class="k " type="button" data-code="KeyY" style="grid-column: span 4; grid-row: 4"><span class="k__main">Y</span><span class="k__alt">Н</span></button>
+        <button class="k " type="button" data-code="KeyU" style="grid-column: span 4; grid-row: 4"><span class="k__main">U</span><span class="k__alt">Г</span></button>
+        <button class="k " type="button" data-code="KeyI" style="grid-column: span 4; grid-row: 4"><span class="k__main">I</span><span class="k__alt">Ш</span></button>
+        <button class="k " type="button" data-code="KeyO" style="grid-column: span 4; grid-row: 4"><span class="k__main">O</span><span class="k__alt">Щ</span></button>
+        <button class="k " type="button" data-code="KeyP" style="grid-column: span 4; grid-row: 4"><span class="k__main">P</span><span class="k__alt">З</span></button>
+        <button class="k " type="button" data-code="BracketLeft" style="grid-column: span 4; grid-row: 4"><span class="k__main">[</span><span class="k__alt">Х</span></button>
+        <button class="k " type="button" data-code="BracketRight" style="grid-column: span 4; grid-row: 4"><span class="k__main">]</span><span class="k__alt">Ї</span></button>
+        <button class="k " type="button" data-code="Backslash" style="grid-column: span 6; grid-row: 4"><span class="k__main">\</span><span class="k__alt">Ґ</span></button>
+        <button class="k k--mod k--toggle" type="button" data-code="CapsLock" style="grid-column: span 7; grid-row: 5"><span class="k__main">Caps Lock</span></button>
+        <button class="k " type="button" data-code="KeyA" style="grid-column: span 4; grid-row: 5"><span class="k__main">A</span><span class="k__alt">Ф</span></button>
+        <button class="k " type="button" data-code="KeyS" style="grid-column: span 4; grid-row: 5"><span class="k__main">S</span><span class="k__alt">І</span></button>
+        <button class="k " type="button" data-code="KeyD" style="grid-column: span 4; grid-row: 5"><span class="k__main">D</span><span class="k__alt">В</span></button>
+        <button class="k " type="button" data-code="KeyF" style="grid-column: span 4; grid-row: 5"><span class="k__main">F</span><span class="k__alt">А</span></button>
+        <button class="k " type="button" data-code="KeyG" style="grid-column: span 4; grid-row: 5"><span class="k__main">G</span><span class="k__alt">П</span></button>
+        <button class="k " type="button" data-code="KeyH" style="grid-column: span 4; grid-row: 5"><span class="k__main">H</span><span class="k__alt">Р</span></button>
+        <button class="k " type="button" data-code="KeyJ" style="grid-column: span 4; grid-row: 5"><span class="k__main">J</span><span class="k__alt">О</span></button>
+        <button class="k " type="button" data-code="KeyK" style="grid-column: span 4; grid-row: 5"><span class="k__main">K</span><span class="k__alt">Л</span></button>
+        <button class="k " type="button" data-code="KeyL" style="grid-column: span 4; grid-row: 5"><span class="k__main">L</span><span class="k__alt">Д</span></button>
+        <button class="k " type="button" data-code="Semicolon" style="grid-column: span 4; grid-row: 5"><span class="k__main">;</span><span class="k__alt">Ж</span></button>
+        <button class="k " type="button" data-code="Quote" style="grid-column: span 4; grid-row: 5"><span class="k__main">&#x27;</span><span class="k__alt">Є</span></button>
+        <button class="k k--accent" type="button" data-code="Enter" style="grid-column: span 9; grid-row: 5"><span class="k__main">Enter ↵</span></button>
+        <button class="k k--mod" type="button" data-code="ShiftLeft" style="grid-column: span 9; grid-row: 6"><span class="k__main">⇧ Shift</span></button>
+        <button class="k " type="button" data-code="KeyZ" style="grid-column: span 4; grid-row: 6"><span class="k__main">Z</span><span class="k__alt">Я</span></button>
+        <button class="k " type="button" data-code="KeyX" style="grid-column: span 4; grid-row: 6"><span class="k__main">X</span><span class="k__alt">Ч</span></button>
+        <button class="k " type="button" data-code="KeyC" style="grid-column: span 4; grid-row: 6"><span class="k__main">C</span><span class="k__alt">С</span></button>
+        <button class="k " type="button" data-code="KeyV" style="grid-column: span 4; grid-row: 6"><span class="k__main">V</span><span class="k__alt">М</span></button>
+        <button class="k " type="button" data-code="KeyB" style="grid-column: span 4; grid-row: 6"><span class="k__main">B</span><span class="k__alt">И</span></button>
+        <button class="k " type="button" data-code="KeyN" style="grid-column: span 4; grid-row: 6"><span class="k__main">N</span><span class="k__alt">Т</span></button>
+        <button class="k " type="button" data-code="KeyM" style="grid-column: span 4; grid-row: 6"><span class="k__main">M</span><span class="k__alt">Ь</span></button>
+        <button class="k " type="button" data-code="Comma" style="grid-column: span 4; grid-row: 6"><span class="k__main">,</span><span class="k__alt">Б</span></button>
+        <button class="k " type="button" data-code="Period" style="grid-column: span 4; grid-row: 6"><span class="k__main">.</span><span class="k__alt">Ю</span></button>
+        <button class="k " type="button" data-code="Slash" style="grid-column: span 4; grid-row: 6"><span class="k__main">/</span><span class="k__alt">.</span></button>
+        <button class="k k--mod" type="button" data-code="ShiftRight" style="grid-column: span 11; grid-row: 6"><span class="k__main">⇧ Shift</span></button>
+        <button class="k k--mod" type="button" data-code="ControlLeft" style="grid-column: span 5; grid-row: 7"><span class="k__main">Ctrl</span></button>
+        <button class="k k--mod" type="button" data-code="MetaLeft" style="grid-column: span 5; grid-row: 7"><span class="k__main">⊞</span></button>
+        <button class="k k--mod" type="button" data-code="AltLeft" style="grid-column: span 5; grid-row: 7"><span class="k__main">Alt</span></button>
+        <button class="k k--space" type="button" data-code="Space" style="grid-column: span 25; grid-row: 7"><span class="k__main"></span></button>
+        <button class="k k--mod" type="button" data-code="AltRight" style="grid-column: span 5; grid-row: 7"><span class="k__main">Alt Gr</span></button>
+        <button class="k k--mod" type="button" data-code="MetaRight" style="grid-column: span 5; grid-row: 7"><span class="k__main">⊞</span></button>
+        <button class="k k--mod" type="button" data-code="ContextMenu" style="grid-column: span 5; grid-row: 7"><span class="k__main">☰</span></button>
+        <button class="k k--mod" type="button" data-code="ControlRight" style="grid-column: span 5; grid-row: 7"><span class="k__main">Ctrl</span></button>
+      </div>
+      <div class="block block--nav">
+        <button class="k k--fn" type="button" data-code="PrintScreen" style="grid-column: span 4; grid-row: 1"><span class="k__main">PrtSc</span></button>
+        <button class="k k--fn k--toggle" type="button" data-code="ScrollLock" style="grid-column: span 4; grid-row: 1"><span class="k__main">ScrLk</span></button>
+        <button class="k k--fn" type="button" data-code="Pause" style="grid-column: span 4; grid-row: 1"><span class="k__main">Pause</span></button>
+        <button class="k " type="button" data-code="Insert" style="grid-column: span 4; grid-row: 3"><span class="k__main">Ins</span></button>
+        <button class="k " type="button" data-code="Home" style="grid-column: span 4; grid-row: 3"><span class="k__main">Home</span></button>
+        <button class="k " type="button" data-code="PageUp" style="grid-column: span 4; grid-row: 3"><span class="k__main">PgUp</span></button>
+        <button class="k " type="button" data-code="Delete" style="grid-column: span 4; grid-row: 4"><span class="k__main">Del</span></button>
+        <button class="k " type="button" data-code="End" style="grid-column: span 4; grid-row: 4"><span class="k__main">End</span></button>
+        <button class="k " type="button" data-code="PageDown" style="grid-column: span 4; grid-row: 4"><span class="k__main">PgDn</span></button>
+        <button class="k k--arrow" type="button" data-code="ArrowUp" style="grid-column: 5 / span 4; grid-row: 6"><span class="k__main">▲</span></button>
+        <button class="k k--arrow" type="button" data-code="ArrowLeft" style="grid-column: span 4; grid-row: 7"><span class="k__main">◀</span></button>
+        <button class="k k--arrow" type="button" data-code="ArrowDown" style="grid-column: span 4; grid-row: 7"><span class="k__main">▼</span></button>
+        <button class="k k--arrow" type="button" data-code="ArrowRight" style="grid-column: span 4; grid-row: 7"><span class="k__main">▶</span></button>
+      </div>
+      <div class="block block--num">
+        <div class="leds" style="grid-column: span 16; grid-row: 1"><span class="led" data-led="NumLock">Num</span><span class="led" data-led="CapsLock">Caps</span><span class="led" data-led="ScrollLock">Scroll</span></div>
+        <button class="k k--mod k--toggle" type="button" data-code="NumLock" style="grid-column: span 4; grid-row: 3"><span class="k__main">Num Lock</span></button>
+        <button class="k " type="button" data-code="NumpadDivide" style="grid-column: span 4; grid-row: 3"><span class="k__main">/</span></button>
+        <button class="k " type="button" data-code="NumpadMultiply" style="grid-column: span 4; grid-row: 3"><span class="k__main">*</span></button>
+        <button class="k " type="button" data-code="NumpadSubtract" style="grid-column: span 4; grid-row: 3"><span class="k__main">−</span></button>
+        <button class="k " type="button" data-code="Numpad7" style="grid-column: span 4; grid-row: 4"><span class="k__main">7</span><span class="k__alt">Home</span></button>
+        <button class="k " type="button" data-code="Numpad8" style="grid-column: span 4; grid-row: 4"><span class="k__main">8</span><span class="k__alt">▲</span></button>
+        <button class="k " type="button" data-code="Numpad9" style="grid-column: span 4; grid-row: 4"><span class="k__main">9</span><span class="k__alt">PgUp</span></button>
+        <button class="k " type="button" data-code="NumpadAdd" style="grid-column: span 4; grid-row: 4 / span 2"><span class="k__main">+</span></button>
+        <button class="k " type="button" data-code="Numpad4" style="grid-column: 1 / span 4; grid-row: 5"><span class="k__main">4</span><span class="k__alt">◀</span></button>
+        <button class="k " type="button" data-code="Numpad5" style="grid-column: span 4; grid-row: 5"><span class="k__main">5</span></button>
+        <button class="k " type="button" data-code="Numpad6" style="grid-column: span 4; grid-row: 5"><span class="k__main">6</span><span class="k__alt">▶</span></button>
+        <button class="k " type="button" data-code="Numpad1" style="grid-column: span 4; grid-row: 6"><span class="k__main">1</span><span class="k__alt">End</span></button>
+        <button class="k " type="button" data-code="Numpad2" style="grid-column: span 4; grid-row: 6"><span class="k__main">2</span><span class="k__alt">▼</span></button>
+        <button class="k " type="button" data-code="Numpad3" style="grid-column: span 4; grid-row: 6"><span class="k__main">3</span><span class="k__alt">PgDn</span></button>
+        <button class="k k--accent" type="button" data-code="NumpadEnter" style="grid-column: span 4; grid-row: 6 / span 2"><span class="k__main">Enter</span></button>
+        <button class="k " type="button" data-code="Numpad0" style="grid-column: span 8; grid-row: 7"><span class="k__main">0</span><span class="k__alt">Ins</span></button>
+        <button class="k " type="button" data-code="NumpadDecimal" style="grid-column: span 4; grid-row: 7"><span class="k__main">.</span><span class="k__alt">Del</span></button>
+      </div>
+    </div>
+    <p class="typed">Останнє натискання: <output id="last">—</output></p>
+  </div>
+  <script src="practical4.js"></script>
+</body>
+</html>

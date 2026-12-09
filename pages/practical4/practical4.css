@@ -1,0 +1,134 @@
+/* Практична робота №4. Повнорозмірна клавіатура на CSS Grid
+   Автор: Кучеренко М.Б., група КІД-42
+   1u = ширина звичайної клавіші; кожен блок поділено на колонки по 0.25u,
+   тому широкі клавіші (1.25u, 1.5u, 2.25u, 6.25u...) задаються через grid-column: span N. */
+
+:root {
+  --u: clamp(22px, 3.7vw, 58px);   /* розмір клавіші реагує на ширину екрана */
+  --gap: calc(var(--u) * 0.1);
+  --case: #2b2f36;
+  --case-edge: #1b1e23;
+  --key: #f4f4f1;
+  --key-side: #c9c9c2;
+  --key-text: #2b2f36;
+  --mod: #d9dbe0;
+  --accent: #ff7a45;
+  --fn: #b9c4d6;
+  --led-on: #6dff8b;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  background: radial-gradient(circle at 30% 20%, #3c4a63, #161a22 70%);
+  color: #eef1f6;
+}
+.page { padding: 24px; display: grid; justify-items: center; gap: 20px; }
+.page__head { max-width: 900px; text-align: center; }
+.page__head h1 { font-family: "Russo One", sans-serif; font-weight: 400; letter-spacing: 1px; margin: 0 0 8px; }
+.page__head a { color: #9cc3ff; }
+
+/* Корпус клавіатури: три блоки в одну сітку */
+.keyboard {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 15 + var(--gap) * 14) calc(var(--u) * 3 + var(--gap) * 2) calc(var(--u) * 4 + var(--gap) * 3);
+  grid-template-rows: auto auto;
+  column-gap: calc(var(--u) * 0.45);
+  row-gap: calc(var(--u) * 0.2);
+  padding: calc(var(--u) * 0.35) calc(var(--u) * 0.45) calc(var(--u) * 0.45);
+  background: linear-gradient(180deg, #353a43, var(--case));
+  border-radius: calc(var(--u) * 0.3);
+  box-shadow: 0 2px 0 #4a505b inset, 0 -4px 0 var(--case-edge) inset, 0 25px 50px rgba(0, 0, 0, 0.55);
+}
+.kb-brand {
+  grid-column: 1 / -1;
+  font-family: "Russo One", sans-serif;
+  font-size: calc(var(--u) * 0.26);
+  color: #8f98a8;
+  letter-spacing: 2px;
+}
+
+.block {
+  display: grid;
+  grid-auto-columns: calc((var(--u) - var(--gap) * 0.75) / 4);
+  grid-template-rows: var(--u) calc(var(--u) * 0.35) repeat(5, var(--u));
+  column-gap: calc(var(--gap) / 4);
+  row-gap: var(--gap);
+}
+.block--main { grid-template-columns: repeat(60, 1fr); column-gap: calc(var(--gap) / 4); }
+.block--nav  { grid-template-columns: repeat(12, 1fr); }
+.block--num  { grid-template-columns: repeat(16, 1fr); }
+.block > * { margin-right: calc(var(--gap) * 0.75); }   /* проміжок між клавішами по горизонталі */
+
+/* Клавіша */
+.k {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-width: 0;
+  padding: calc(var(--u) * 0.08) calc(var(--u) * 0.12);
+  border: none;
+  border-radius: calc(var(--u) * 0.12);
+  background: linear-gradient(180deg, #ffffff 0%, var(--key) 60%, #e6e6e0 100%);
+  color: var(--key-text);
+  font-family: inherit;
+  font-size: calc(var(--u) * 0.24);
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  user-select: none;
+  /* тіні: "бортик" клавіші знизу + м'яка тінь на корпус */
+  box-shadow:
+    0 calc(var(--u) * -0.06) 0 var(--key-side) inset,
+    0 calc(var(--u) * 0.05) 0 #8e8e88,
+    0 calc(var(--u) * 0.1) calc(var(--u) * 0.12) rgba(0, 0, 0, 0.45);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease, color 0.15s;
+}
+.k__main { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.k__alt { align-self: flex-end; font-size: calc(var(--u) * 0.2); font-weight: 400; color: #c0392b; }
+
+.k--mod  { background: linear-gradient(180deg, #f3f4f7, var(--mod)); font-size: calc(var(--u) * 0.19); }
+.k--fn   { background: linear-gradient(180deg, #dfe6f1, var(--fn)); font-size: calc(var(--u) * 0.2); }
+.k--accent { background: linear-gradient(180deg, #ffa27c, var(--accent)); color: #fff; font-size: calc(var(--u) * 0.2); }
+.k--arrow, .k--space { justify-content: center; align-items: center; }
+
+/* Стани кнопок */
+.k:hover { background: linear-gradient(180deg, #ffffff, #fff7d6); color: #000; }
+.k:focus-visible { outline: 3px solid #4da3ff; outline-offset: 2px; }
+.k:active,
+.k.is-pressed {
+  transform: translateY(calc(var(--u) * 0.05));
+  background: linear-gradient(180deg, #ffe08a, #ffc94a);
+  box-shadow:
+    0 calc(var(--u) * -0.02) 0 #d9a520 inset,
+    0 0 0 #8e8e88,
+    0 calc(var(--u) * 0.03) calc(var(--u) * 0.05) rgba(0, 0, 0, 0.45);
+}
+.k--toggle.is-on { background: linear-gradient(180deg, #b6ffc6, #6ee08a); color: #0b3d18; }
+.k:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Індикатори над цифровим блоком */
+.leds { display: flex; justify-content: space-around; align-items: center; margin-right: 0; }
+.led {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-size: calc(var(--u) * 0.17); color: #8f98a8;
+}
+.led::before {
+  content: "";
+  width: calc(var(--u) * 0.16); height: calc(var(--u) * 0.16);
+  border-radius: 50%;
+  background: #3b4250;
+  box-shadow: 0 0 0 2px #1b1e23 inset;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.led.is-on::before { background: var(--led-on); box-shadow: 0 0 10px var(--led-on), 0 0 2px #fff inset; }
+
+.typed { font-size: 1.1rem; }
+#last { font-family: "Russo One", sans-serif; color: #ffc94a; }
+
+/* На вузьких екранах клавіатуру можна прокрутити горизонтально */
+@media (max-width: 700px) { .page { justify-items: start; overflow-x: auto; } }
