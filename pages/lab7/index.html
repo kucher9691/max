@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- Лабораторна робота №7. Сайт-листівка на новорічну тематику (BEM + SCSS)
+     Автор: Кучеренко М.Б., група КІД-42 -->
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР7 — З Новим 2027 роком!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page">
+  <a class="page__back" href="../labs.html">← До лабораторних</a>
+
+  <div class="garland" aria-hidden="true">
+    <span class="garland__bulb garland__bulb--red"></span>
+    <span class="garland__bulb garland__bulb--gold"></span>
+    <span class="garland__bulb garland__bulb--green"></span>
+    <span class="garland__bulb garland__bulb--red"></span>
+    <span class="garland__bulb garland__bulb--gold"></span>
+    <span class="garland__bulb garland__bulb--green"></span>
+    <span class="garland__bulb garland__bulb--red"></span>
+    <span class="garland__bulb garland__bulb--gold"></span>
+    <span class="garland__bulb garland__bulb--green"></span>
+    <span class="garland__bulb garland__bulb--red"></span>
+    <span class="garland__bulb garland__bulb--gold"></span>
+    <span class="garland__bulb garland__bulb--green"></span>
+    <span class="garland__bulb garland__bulb--red"></span>
+    <span class="garland__bulb garland__bulb--gold"></span>
+    <span class="garland__bulb garland__bulb--green"></span>
+    <span class="garland__bulb garland__bulb--red"></span>
+    <span class="garland__bulb garland__bulb--gold"></span>
+    <span class="garland__bulb garland__bulb--green"></span>
+  </div>
+
+  <div class="snow" aria-hidden="true">
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+    <span class="snow__flake">❄</span>
+  </div>
+
+  <main class="page__scene">
+    <div class="tree" aria-hidden="true">
+      <span class="tree__star">★</span>
+      <span class="tree__layer tree__layer--top"></span>
+      <span class="tree__layer"></span>
+      <span class="tree__layer tree__layer--bottom"></span>
+      <span class="tree__trunk"></span>
+      <span class="tree__ball tree__ball--red" style="top: 62px; left: 66px;"></span>
+      <span class="tree__ball tree__ball--gold" style="top: 100px; left: 92px;"></span>
+      <span class="tree__ball tree__ball--blue" style="top: 112px; left: 48px;"></span>
+      <span class="tree__ball tree__ball--red" style="top: 146px; left: 104px;"></span>
+      <span class="tree__ball tree__ball--gold" style="top: 150px; left: 36px;"></span>
+    </div>
+
+    <section class="card">
+      <input class="card__toggle" type="checkbox" id="card-toggle">
+      <div class="card__inside">
+        <h1 class="card__title">З Новим роком і Різдвом!</h1>
+        <p class="card__text">Нехай 2027 рік принесе мир, тепло вдома, здоров'я рідним і багато приводів для усмішок. Нехай усі сесії здаються вчасно, а код компілюється з першого разу!</p>
+        <p class="card__signature">Максим Кучеренко, КІД-42</p>
+        <label class="card__button" for="card-toggle">Закрити листівку</label>
+      </div>
+      <label class="card__cover" for="card-toggle">
+        <span class="card__title card__title--light">З Новим</span>
+        <span class="card__year">2027</span>
+        <span class="card__button">Відкрити листівку</span>
+      </label>
+    </section>
+    <p class="page__hint">Натисни на листівку, щоб відкрити</p>
+  </main>
+</body>
+</html>

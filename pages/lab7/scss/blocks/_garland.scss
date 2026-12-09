@@ -1,0 +1,33 @@
+@use "sass:color";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// Блок garland — гірлянда вгорі сторінки
+.garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  display: flex;
+  justify-content: space-around;
+  z-index: 3;
+  border-top: 2px solid #333;
+
+  &__bulb {
+    width: 12px;
+    height: 20px;
+    margin-top: 6px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: bulb-glow 1s ease-in-out infinite alternate;
+
+    &--red { @include glow($color-red); }
+    &--gold { @include glow($color-gold); animation-delay: 0.33s; }
+    &--green { @include glow(color.adjust($color-green, $lightness: 15%)); animation-delay: 0.66s; }
+  }
+}
+
+@keyframes bulb-glow {
+  from { opacity: 0.35; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}

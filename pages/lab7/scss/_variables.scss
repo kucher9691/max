@@ -1,0 +1,23 @@
+// Лабораторна робота №7 — загальні значення сайту-листівки
+// Автор: Кучеренко М.Б., група КІД-42
+$color-night: #0b1e3f;
+$color-night-light: #1d3b6e;
+$color-snow: #ffffff;
+$color-gold: #ffd166;
+$color-red: #e63946;
+$color-green: #2a9d5c;
+$color-green-dark: #1b6b3e;
+$color-trunk: #7a4b2a;
+$color-paper: #fffaf0;
+$color-text: #2b2d42;
+
+$font-title: "Pacifico", cursive;
+$font-text: "Comfortaa", Arial, sans-serif;
+
+$radius: 18px;
+$shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+$transition: 0.8s cubic-bezier(0.6, 0.05, 0.3, 1);
+
+$card-width: 360px;
+$card-height: 500px;
+$breakpoint-mobile: 760px;

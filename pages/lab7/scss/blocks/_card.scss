@@ -1,0 +1,106 @@
+@use "sass:color";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// Блок card — листівка, що відкривається (3D-поворот обкладинки)
+.card {
+  position: relative;
+  width: $card-width;
+  height: $card-height;
+  perspective: 1400px;
+
+  &__toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__inside,
+  &__cover {
+    position: absolute;
+    inset: 0;
+    border-radius: $radius;
+    box-shadow: $shadow;
+    box-sizing: border-box;
+  }
+
+  &__inside {
+    @include center-flex(column);
+    gap: 14px;
+    padding: 32px 28px;
+    background: $color-paper;
+    color: $color-text;
+    text-align: center;
+  }
+
+  &__cover {
+    @include center-flex(column);
+    gap: 12px;
+    background: linear-gradient(160deg, $color-red, color.adjust($color-red, $lightness: -18%));
+    transform-origin: left center;
+    transition: transform $transition;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    cursor: pointer;
+    z-index: 2;
+    border: 6px double rgba($color-gold, 0.8);
+  }
+
+  &__toggle:checked ~ &__cover {
+    transform: rotateY(-165deg);
+  }
+
+  &__toggle:focus-visible ~ &__cover {
+    outline: 3px solid $color-gold;
+    outline-offset: 4px;
+  }
+
+  &__year {
+    font-family: $font-title;
+    font-size: 72px;
+    color: $color-gold;
+    text-shadow: 0 4px 0 color.adjust($color-red, $lightness: -25%);
+    margin: 0;
+  }
+
+  &__title {
+    font-family: $font-title;
+    font-weight: 400;
+    font-size: 30px;
+    margin: 0;
+    color: $color-red;
+
+    &--light { color: $color-snow; }
+  }
+
+  &__text {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  &__signature {
+    margin: 0;
+    font-family: $font-title;
+    color: $color-green-dark;
+    font-size: 20px;
+  }
+
+  &__button {
+    margin-top: 6px;
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: $color-gold;
+    color: $color-text;
+    font-weight: 700;
+    font-size: 14px;
+    transition: transform 0.2s;
+
+    &:hover { transform: scale(1.06); }
+  }
+
+  @include mobile {
+    width: min(#{$card-width}, 90vw);
+    height: 460px;
+  }
+}

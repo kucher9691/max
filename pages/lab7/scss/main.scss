@@ -1,0 +1,8 @@
+// Лабораторна робота №7. Новорічна листівка. BEM + SCSS.
+// Автор: Кучеренко М.Б., група КІД-42
+// Кожен BEM-блок — окремий файл у scss/blocks/. Збірка: npx sass scss/main.scss css/main.css
+@use "blocks/page";
+@use "blocks/snow";
+@use "blocks/garland";
+@use "blocks/card";
+@use "blocks/tree";

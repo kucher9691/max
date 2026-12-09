@@ -1,0 +1,37 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// Блок page — фон сторінки, нічне небо
+.page {
+  margin: 0;
+  min-height: 100vh;
+  font-family: $font-text;
+  color: $color-snow;
+  background: radial-gradient(ellipse at top, $color-night-light 0%, $color-night 70%);
+  overflow-x: hidden;
+
+  &__back {
+    position: fixed;
+    top: 48px;
+    left: 12px;
+    z-index: 20;
+    color: $color-gold;
+    font-size: 14px;
+  }
+
+  &__scene {
+    @include center-flex(column);
+    gap: 28px;
+    min-height: 100vh;
+    padding: 60px 16px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__hint {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.8;
+  }
+}

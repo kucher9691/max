@@ -1,0 +1,62 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// Блок tree — ялинка з ярусів, кульок і зірки
+.tree {
+  position: relative;
+  width: 160px;
+  height: 190px;
+  @include center-flex(column);
+  justify-content: flex-end;
+
+  &__star {
+    position: absolute;
+    top: -6px;
+    font-size: 32px;
+    color: $color-gold;
+    text-shadow: 0 0 12px $color-gold;
+    animation: star-pulse 1.6s ease-in-out infinite;
+    z-index: 3;
+  }
+
+  &__layer {
+    width: 0;
+    height: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-bottom: 55px solid $color-green;
+    margin-top: -22px;
+    filter: drop-shadow(0 4px 0 $color-green-dark);
+
+    &--top { border-left-width: 38px; border-right-width: 38px; border-bottom-width: 48px; margin-top: 0; }
+    &--bottom { border-left-width: 70px; border-right-width: 70px; border-bottom-width: 65px; }
+  }
+
+  &__trunk {
+    width: 26px;
+    height: 22px;
+    background: $color-trunk;
+    border-radius: 0 0 4px 4px;
+  }
+
+  &__ball {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: ball-blink 1.2s ease-in-out infinite alternate;
+
+    &--red { @include glow($color-red); }
+    &--gold { @include glow($color-gold); animation-delay: 0.4s; }
+    &--blue { @include glow(#4cc9f0); animation-delay: 0.8s; }
+  }
+}
+
+@keyframes star-pulse {
+  50% { transform: scale(1.25) rotate(10deg); }
+}
+
+@keyframes ball-blink {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}

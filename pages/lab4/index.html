@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Лабораторна робота №4. Тижневий планер на CSS Grid
+     Автор: Кучеренко М.Б., група КІД-42 -->
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР4 — Weekly Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Open+Sans:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lab4.css">
+</head>
+<body>
+  <p class="back"><a href="../labs.html">← До списку лабораторних</a></p>
+  <form class="planner" action="#" onsubmit="return false">
+    <header class="top">
+      <h1 class="top__title">Weekly Plan</h1>
+      <label class="top__field">Week of <input type="text" name="week_of"></label>
+      <label class="top__field">Healthy habit <input type="text" name="healthy_habit"></label>
+      <div class="top__checks">
+        <label>Rocked it <input type="checkbox" name="rocked_it"></label>
+        <label>Room for improvement <input type="checkbox" name="improve"></label>
+      </div>
+    </header>
+
+    <aside class="todo">
+      <p class="todo__label">To do</p>
+      <h2 class="todo__title">Top 3 goals</h2>
+          <label class="todo__line"><input type="checkbox" name="goal_done_1"><input type="text" name="goal_1" aria-label="goal 1"></label>
+          <label class="todo__line"><input type="checkbox" name="goal_done_2"><input type="text" name="goal_2" aria-label="goal 2"></label>
+          <label class="todo__line"><input type="checkbox" name="goal_done_3"><input type="text" name="goal_3" aria-label="goal 3"></label>
+      <h2 class="todo__title">Everything else</h2>
+          <label class="todo__line"><input type="checkbox" name="task_done_1"><input type="text" name="task_1" aria-label="task 1"></label>
+          <label class="todo__line"><input type="checkbox" name="task_done_2"><input type="text" name="task_2" aria-label="task 2"></label>
+          <label class="todo__line"><input type="checkbox" name="task_done_3"><input type="text" name="task_3" aria-label="task 3"></label>
+          <label class="todo__line"><input type="checkbox" name="task_done_4"><input type="text" name="task_4" aria-label="task 4"></label>
+          <label class="todo__line"><input type="checkbox" name="task_done_5"><input type="text" name="task_5" aria-label="task 5"></label>
+          <label class="todo__line"><input type="checkbox" name="task_done_6"><input type="text" name="task_6" aria-label="task 6"></label>
+          <label class="todo__line"><input type="checkbox" name="task_done_7"><input type="text" name="task_7" aria-label="task 7"></label>
+          <label class="todo__line"><input type="checkbox" name="task_done_8"><input type="text" name="task_8" aria-label="task 8"></label>
+          <label class="todo__line"><input type="checkbox" name="task_done_9"><input type="text" name="task_9" aria-label="task 9"></label>
+          <label class="todo__line"><input type="checkbox" name="task_done_10"><input type="text" name="task_10" aria-label="task 10"></label>
+          <label class="todo__line"><input type="checkbox" name="task_done_11"><input type="text" name="task_11" aria-label="task 11"></label>
+      <h2 class="todo__title">Next week</h2>
+          <label class="todo__line"><input type="checkbox" name="next_done_1"><input type="text" name="next_1" aria-label="next 1"></label>
+          <label class="todo__line"><input type="checkbox" name="next_done_2"><input type="text" name="next_2" aria-label="next 2"></label>
+          <label class="todo__line"><input type="checkbox" name="next_done_3"><input type="text" name="next_3" aria-label="next 3"></label>
+          <label class="todo__line"><input type="checkbox" name="next_done_4"><input type="text" name="next_4" aria-label="next 4"></label>
+    </aside>
+
+      <section class="day day--mon">
+        <header class="day__head"><h2>Monday</h2><span class="day__ua">Понеділок</span><input type="checkbox" name="mon_done" aria-label="Понеділок виконано"></header>
+        <textarea class="day__body" name="mon_notes" aria-label="Плани на Понеділок" placeholder="Плани на день..."></textarea>
+      </section>
+      <section class="day day--tue">
+        <header class="day__head"><h2>Tuesday</h2><span class="day__ua">Вівторок</span><input type="checkbox" name="tue_done" aria-label="Вівторок виконано"></header>
+        <textarea class="day__body" name="tue_notes" aria-label="Плани на Вівторок" placeholder="Плани на день..."></textarea>
+      </section>
+      <section class="day day--wed">
+        <header class="day__head"><h2>Wednesday</h2><span class="day__ua">Середа</span><input type="checkbox" name="wed_done" aria-label="Середа виконано"></header>
+        <textarea class="day__body" name="wed_notes" aria-label="Плани на Середа" placeholder="Плани на день..."></textarea>
+      </section>
+      <section class="day day--thu">
+        <header class="day__head"><h2>Thursday</h2><span class="day__ua">Четвер</span><input type="checkbox" name="thu_done" aria-label="Четвер виконано"></header>
+        <textarea class="day__body" name="thu_notes" aria-label="Плани на Четвер" placeholder="Плани на день..."></textarea>
+      </section>
+      <section class="day day--fri">
+        <header class="day__head"><h2>Friday</h2><span class="day__ua">П'ятниця</span><input type="checkbox" name="fri_done" aria-label="П'ятниця виконано"></header>
+        <textarea class="day__body" name="fri_notes" aria-label="Плани на П'ятниця" placeholder="Плани на день..."></textarea>
+      </section>
+      <section class="day day--sat">
+        <header class="day__head"><h2>Saturday</h2><span class="day__ua">Субота</span><input type="checkbox" name="sat_done" aria-label="Субота виконано"></header>
+        <textarea class="day__body" name="sat_notes" aria-label="Плани на Субота" placeholder="Плани на день..."></textarea>
+      </section>
+      <section class="day day--sun">
+        <header class="day__head"><h2>Sunday</h2><span class="day__ua">Неділя</span><input type="checkbox" name="sun_done" aria-label="Неділя виконано"></header>
+        <textarea class="day__body" name="sun_notes" aria-label="Плани на Неділя" placeholder="Плани на день..."></textarea>
+      </section>
+  </form>
+</body>
+</html>
