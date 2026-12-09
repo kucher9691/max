@@ -1,0 +1,87 @@
+/* Практичне заняття №2. Основи CSS
+   Автор: Кучеренко М.Б., група КІД-42
+   Стилізація форми з лабораторної роботи №1 */
+
+/* e. Позиціювання: обгортка relative, бейдж absolute відносно неї */
+.pr2-wrap {
+  position: relative;
+  padding-top: 30px;
+}
+
+.pr2-badge {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  background: #ff9f1c;
+  color: #1b1b1b;
+  font-weight: bold;
+  padding: 6px 16px;
+  border-radius: 20px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.pr2-form {
+  /* e. Позиціювання: форма по центру сторінки та зсунута через relative */
+  position: relative;
+  top: 6px;
+  margin: 0 auto;
+
+  /* a. Колір фону та тексту */
+  background: linear-gradient(160deg, #23395d 0%, #3b5f9a 100%);
+  color: #f5f7fb;
+
+  /* b. Ширина та внутрішні відступи */
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 32px 28px;
+
+  /* c. Закруглені кути */
+  border-radius: 18px;
+
+  /* d. Тінь */
+  box-shadow: 0 12px 30px rgba(20, 35, 70, 0.45);
+
+  /* Анімація появи */
+  animation: pr2-appear 0.6s ease-out;
+}
+
+.pr2-form label {
+  color: #ffd98a;
+}
+
+.pr2-form input,
+.pr2-form select {
+  background: #f5f7fb;
+  color: #1b1b1b;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 10px 12px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.pr2-form input:focus,
+.pr2-form select:focus {
+  outline: none;
+  border-color: #ff9f1c;
+  box-shadow: 0 0 0 4px rgba(255, 159, 28, 0.3);
+}
+
+.pr2-form input[type="submit"] {
+  background: #ff9f1c;
+  color: #1b1b1b;
+  font-weight: bold;
+  border-radius: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pr2-form input[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes pr2-appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
