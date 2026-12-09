@@ -1,0 +1,33 @@
+/* Автор: Кучеренко М.Б., група КІД-42 */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #222; background: #f4f6fa; line-height: 1.5; }
+header { background: #1f3a68; color: #fff; padding: 20px 0 0; }
+header h1 { margin: 0 20px 14px; font-size: 1.7rem; }
+nav ul { list-style: none; margin: 0; padding: 0 12px; display: flex; flex-wrap: wrap; }
+nav a { display: block; padding: 10px 14px; color: #dfe7f5; text-decoration: none; }
+nav a:hover, nav a.active { background: #f4f6fa; color: #1f3a68; border-radius: 6px 6px 0 0; }
+main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+section { background: #fff; border-radius: 10px; padding: 18px 24px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h2 { color: #1f3a68; margin-top: 0; }
+.about { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.about img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; }
+.works li { margin-bottom: 10px; }
+a { color: #2457a7; }
+footer { background: #1f3a68; color: #dfe7f5; text-align: center; padding: 16px; font-size: .9rem; }
+footer a { color: #fff; }
+/* Таблиця розкладу */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+caption { font-weight: bold; margin-bottom: 8px; }
+th, td { border: 1px solid #c7d0de; padding: 6px 8px; text-align: left; vertical-align: top; }
+thead th { background: #1f3a68; color: #fff; }
+tbody tr:nth-child(even) { background: #f0f3f9; }
+tr.weekend td { color: #999; }
+/* Форма */
+form { display: grid; gap: 12px; max-width: 420px; }
+form label { font-weight: 600; display: block; margin-bottom: 3px; }
+form input, form select { width: 100%; padding: 8px; border: 1px solid #b9c3d3; border-radius: 6px; font-size: 1rem; }
+form input[type="submit"] { background: #1f3a68; color: #fff; border: none; cursor: pointer; }
+form input[type="submit"]:hover { background: #2d5394; }
+.note { background: #fff6d6; border-left: 4px solid #e0b100; padding: 8px 12px; }
+.about > div { flex: 1; min-width: 250px; }
