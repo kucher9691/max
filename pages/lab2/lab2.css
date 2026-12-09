@@ -1,0 +1,89 @@
+/* Лабораторна робота №2. CSS-селектори
+   Автор: Кучеренко М.Б., група КІД-42
+   Файл lab2.html не змінювався, усі задачі виконані лише селекторами в цьому файлі. */
+
+/* 1. Перший елемент <li> — жирний шрифт */
+li:first-child {
+  font-weight: bold;
+}
+
+/* 2. Елементи <a>, які є останніми дочірніми елементами свого батька — червоний колір */
+a:last-child {
+  color: red;
+}
+
+/* 3. Вимкнені (disabled) input — сірий фон */
+input:disabled {
+  background-color: gray;
+}
+
+/* 4. <p>, які є прямими дочірніми елементами <div> — напівжирний шрифт */
+div > p {
+  font-weight: 600;
+}
+
+/* 5. Елементи з href, що починається з https — зелений колір.
+   Тег "a" додано до селектора, щоб специфічність (0,1,1) не була нижчою за правило 2
+   і посилання https://example.com справді стало зеленим. */
+a[href^="https"] {
+  color: green;
+}
+
+/* 6. input з type="text" — рамка 1px суцільна синя */
+input[type="text"] {
+  border: 1px solid blue;
+}
+
+/* 7. <li>, які є першими або останніми дочірніми елементами — 24px */
+li:first-child,
+li:last-child {
+  font-size: 24px;
+}
+
+/* 8. <p>, які є нащадками <div> — 16px */
+div p {
+  font-size: 16px;
+}
+
+/* 9. input у стані checked — світло-блакитний фон.
+   accent-color додано, бо браузери не малюють background-color у стандартного чекбокса. */
+input:checked {
+  background-color: lightblue;
+  accent-color: lightblue;
+}
+
+/* 10. <a>, які є прямими дочірніми елементами <li> — підкреслення */
+li > a {
+  text-decoration: underline;
+}
+
+/* 11. Парні <li> — жирний шрифт */
+li:nth-child(even) {
+  font-weight: bold;
+}
+
+/* 12. input type="text", які не disabled — сірий фон */
+input[type="text"]:not(:disabled) {
+  background-color: gray;
+}
+
+/* 13. <p>, які є першими дочірніми елементами — 24px
+   (специфічність 0,1,1 вища за "div p" 0,0,2, тому для абзацу в .box діє це правило) */
+p:first-child {
+  font-size: 24px;
+}
+
+/* 14. <li>, що йде одразу після елемента з класом .special — перекреслений */
+.special + li {
+  text-decoration: line-through;
+}
+
+/* 15. Перша літера кожного <p> — 36px */
+p::first-letter {
+  font-size: 36px;
+}
+
+/* 16. ::after для кожного <a> зі вмістом ↗ */
+a::after {
+  content: "↗";
+}
